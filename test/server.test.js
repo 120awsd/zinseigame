@@ -29,7 +29,7 @@ test('PC and mobile clients share one room, take turns and synchronize',async()=
    const peerState=await api('state',creds(peer),ua(peer));assert.equal(peerState.revision,s.revision);assert.deepEqual(peerState.game,s.game);
   }
   assert.equal(rolled.size,2);
-  for(const userAgent of [desktop,mobile]){for(const path of ['/','/style.css','/mobile.css','/board.css','/board.js','/app.js','/health'])assert.equal((await fetch(base+path,{headers:{'User-Agent':userAgent}})).status,200);}
+  for(const userAgent of [desktop,mobile]){for(const path of ['/','/style.css','/mobile.css','/board.css','/game-ui.css','/board.js','/app.js','/health'])assert.equal((await fetch(base+path,{headers:{'User-Agent':userAgent}})).status,200);}
   const invited=await fetch(base+'/?room='+a.code,{headers:{'User-Agent':mobile}});assert.equal(invited.status,200);assert.match(await invited.text(),/mobile-nav/);
  }finally{await new Promise(r=>server.close(r));}
 });
