@@ -1,0 +1,1 @@
+{"name":"life-journey","version":"1.0.0","private":true,"description":"Original online life board game","scripts":{"start":"node server.js","test":"node --test"},"engines":{"node":">=22"}}
